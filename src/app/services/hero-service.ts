@@ -8,20 +8,20 @@ export class HeroService {
   private heroes: Hero[] = [
     {
       id: 1,
-      nome: "faliani",
-      potere: "lavarsi le mani",
+      nome: "Thrag",
+      potere: "im dine",
       completata: false
     },
     {
       id: 2,
-      nome: "piemontese",
-      potere: "ridere",
+      nome: "Khreg",
+      potere: "eye",
       completata: false
     },
     {
       id: 3,
-      nome: "morelli",
-      potere: "regolare il tempo",
+      nome: "Mark",
+      potere: "vincibile",
       completata: false
     }
   ];

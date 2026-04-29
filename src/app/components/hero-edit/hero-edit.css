@@ -1,0 +1,85 @@
+.form-container {
+  background: white;
+  padding: 24px;
+  border-radius: 16px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+  max-width: 400px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* Input con etichetta animata (Floating Label) */
+.input-group {
+  position: relative;
+}
+
+.input-group input {
+  width: 100%;
+  padding: 12px 0;
+  font-size: 1rem;
+  border: none;
+  border-bottom: 2px solid #ddd;
+  outline: none;
+  background: transparent;
+  transition: border-color 0.3s;
+}
+
+.input-group label {
+  position: absolute;
+  top: 12px;
+  left: 0;
+  color: #999;
+  pointer-events: none;
+  transition: all 0.3s ease;
+}
+
+/* Effetto quando l'input è cliccato o ha testo */
+.input-group input:focus,
+.input-group input:not(:placeholder-shown) {
+  border-bottom-color: #6c5ce7;
+}
+
+.input-group input:focus + label,
+.input-group input:not(:placeholder-shown) + label {
+  top: -12px;
+  font-size: 0.8rem;
+  color: #6c5ce7;
+  font-weight: bold;
+}
+
+/* Bottoni */
+.actions {
+  display: flex;
+  gap: 10px;
+}
+
+button {
+  flex: 1;
+  padding: 12px;
+  border-radius: 8px;
+  border: none;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.btn-save {
+  background: #6c5ce7;
+  color: white;
+}
+
+.btn-save:hover {
+  background: #5b4cc4;
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(108, 92, 231, 0.3);
+}
+
+.btn-reset {
+  background: #f1f2f6;
+  color: #2d3436;
+}
+
+.btn-reset:hover {
+  background: #dfe4ea;
+}

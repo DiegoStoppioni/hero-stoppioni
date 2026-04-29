@@ -1,9 +1,17 @@
-<h1>Mission Control Center</h1>
-<div class="container">
-  <app-hero 
-    *ngFor="let h of heroes"
-    [hero]="h"
-    (onMissionDone)="markAsDone($event)"
-    (click)="selectHero(h)">
-  </app-hero>
+<div class="mission-control">
+  <h1>Mission Control Center</h1>
+  
+  <!-- Inserisci qui il form di prima -->
+  <section class="editor-zone">
+     <!-- Il codice del form -->
+  </section>
+
+  <div class="container">
+    <app-hero 
+      *ngFor="let h of heroes"
+      [hero]="h"
+      (onMissionDone)="markAsDone($event)"
+      (click)="selectHero(h)">
+    </app-hero>
+  </div>
 </div>
