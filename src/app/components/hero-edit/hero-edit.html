@@ -1,16 +1,16 @@
 <div class="form-container">
   <div class="input-group">
-    <input [(ngModel)]="hero.nome" name="nome" placeholder=" " id="nome" />
+    <input [(ngModel)]="eroeLocale.nome" name="nome" placeholder=" " id="nome" />
     <label for="nome">Nome Eroe</label>
   </div>
 
   <div class="input-group">
-    <input [(ngModel)]="hero.potere" name="potere" placeholder=" " id="potere" />
-    <label for="potere">Superpotere</label>
+    <input [(ngModel)]="eroeLocale.potere" name="potere" placeholder=" " id="potere" />
+    <label for="potere">Potere</label>
   </div>
 
   <div class="actions">
     <button class="btn-save" (click)="saveHero()">Salva</button>
-    <button class="btn-reset" (click)="resetSelectedHero()">Reset</button>
+    <button class="btn-reset" (click)="resetForm()">Reset</button>
   </div>
 </div>

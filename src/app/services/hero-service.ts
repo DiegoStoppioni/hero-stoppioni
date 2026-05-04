@@ -1,82 +1,60 @@
 import { Injectable } from '@angular/core';
+import { HttpClient } from '@angular/common/http';
 import { Hero } from '../models/hero.model';
+import { BehaviorSubject } from 'rxjs';
 
-@Injectable({
-  providedIn: 'root',
-})
+@Injectable({ providedIn: 'root' })
 export class HeroService {
-  private heroes: Hero[] = [
-    {
-      id: 1,
-      nome: "Thrag",
-      potere: "im dine",
-      completata: false
-    },
-    {
-      id: 2,
-      nome: "Khreg",
-      potere: "eye",
-      completata: false
-    },
-    {
-      id: 3,
-      nome: "Mark",
-      potere: "vincibile",
-      completata: false
-    }
-  ];
+  // ATTENZIONE: CrudCrud richiede un ID nella URL e il nome della risorsa (es. /heroes)
+  private urlApi = 'https://crudcrud.com/api/b04c351ee08648b787c7b917b065f2df/heroes';
 
-  private selectedHero: Hero = {
-    id: -1,
-    nome: "",
-    potere: "",
-    completata: false
-  };
+  private listaEroiSubject = new BehaviorSubject<Hero[]>([]);
+  eroi$ = this.listaEroiSubject.asObservable();
 
-  private completedCount = 0;
+  private eroeSelezionatoSubject = new BehaviorSubject<Hero>(this.creaEroeVuoto());
+  eroeScelto$ = this.eroeSelezionatoSubject.asObservable();
 
-  heroList(): Hero[] {
-    return this.heroes;
+  constructor(private http: HttpClient) {
+    this.aggiornaLista();
   }
 
-  get heroSelected(): Hero {
-    return this.selectedHero;
+  aggiornaLista() {
+    this.http.get<Hero[]>(this.urlApi).subscribe(dati => this.listaEroiSubject.next(dati));
   }
 
-  get doneCount(): number {
-    return this.completedCount;
-  }
-
-  saveHero(hero: Hero) {
-    if (hero.id === -1 || hero.id === null) {
-      hero.id = this.heroes.length + 1;
-      this.heroes.push(hero);
+  saveHero(eroe: Hero) {
+    if (!eroe._id) {
+      this.http.post<Hero>(this.urlApi, eroe).subscribe(() => this.aggiornaLista());
     } else {
-      const index = this.heroes.findIndex(h => h.id === hero.id);
-      if (index !== -1) {
-        this.heroes[index] = hero;
-      }
+      const { _id, ...corpoDati } = eroe;
+      this.http.put(`${this.urlApi}/${_id}`, corpoDati).subscribe(() => this.aggiornaLista());
     }
     this.resetSelectedHero();
   }
 
-  markAsDone(hero: Hero) {
-    if (!hero.completata) {
-      hero.completata = true;
-      this.completedCount++;
+  markAsDone(eroe: Hero) {
+    if (eroe._id) {
+      const { _id, ...corpo } = { ...eroe, completata: true };
+      this.http.put(`${this.urlApi}/${_id}`, corpo).subscribe(() => this.aggiornaLista());
     }
   }
 
-  selectHero(hero: Hero) {
-    this.selectedHero = { ...hero };
+  selectHero(eroe: Hero) {
+    this.eroeSelezionatoSubject.next({ ...eroe });
   }
 
   resetSelectedHero() {
-    this.selectedHero = {
-      id: -1,
-      nome: "",
-      potere: "",
-      completata: false
-    };
+    this.eroeSelezionatoSubject.next(this.creaEroeVuoto());
   }
+
+  private creaEroeVuoto(): Hero {
+    return { nome: "", potere: "", completata: false };
+  }
+
+// Aggiungi questo getter dentro la classe HeroService
+get missioniCompletate(): number {
+  return this.listaEroiSubject.value.filter(h => h.completata).length;
+}
+
+
 }
